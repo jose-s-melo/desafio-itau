@@ -2,6 +2,8 @@ package com.melo.desafio_itau.services;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -38,6 +40,27 @@ public class TransacaoService {
 
     public void removeTransacoes() {
         this.transacoes.clear();
+    }
+
+    public List<TransacaoDTO> getTransacoes(long seconds) {
+        Instant now = Instant.now();
+        Instant required = now.minus(seconds, ChronoUnit.SECONDS);
+        List<TransacaoDTO> returnList = new LinkedList<>();
+
+        for (Transacao t : transacoes) {
+            if (t.getDataHora().isBefore(now) && !t.getDataHora().isBefore(required)) {
+                returnList.add(
+                        new TransacaoDTO(
+                            t.getValor(), 
+                            t.getDataHora()
+                                .atOffset(ZoneOffset.ofHours(-3))
+                                .toInstant()
+                        )
+                );
+            }
+        }
+
+        return returnList;
     }
 
 }
