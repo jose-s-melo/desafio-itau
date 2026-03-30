@@ -7,6 +7,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.melo.desafio_itau.exceptions.AfterNowException;
+import com.melo.desafio_itau.exceptions.NegativeValueException;
 import com.melo.desafio_itau.models.Transacao;
 import com.melo.desafio_itau.models.TransacaoDTO;
 
@@ -18,11 +20,11 @@ public class TransacaoService {
     public void adicionaTransacao(TransacaoDTO dto) {
         if (dto != null) {
             if (dto.valor().compareTo(BigDecimal.ZERO) < 0) {
-                throw new IllegalArgumentException();
+                throw new NegativeValueException();
             }
 
             if (dto.dataHora().isAfter(Instant.now())) {
-                throw new IllegalArgumentException();
+                throw new AfterNowException();
             }
 
             Transacao transacao = new Transacao(dto.valor(), dto.dataHora());
