@@ -8,7 +8,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.melo.desafio_itau.exceptions.AfterNowException;
-import com.melo.desafio_itau.exceptions.InvalidRequestBody;
 import com.melo.desafio_itau.exceptions.InvalidRequestBodyException;
 import com.melo.desafio_itau.exceptions.NegativeValueException;
 import com.melo.desafio_itau.models.Transacao;

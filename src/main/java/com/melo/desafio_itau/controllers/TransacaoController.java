@@ -12,7 +12,7 @@ import com.melo.desafio_itau.exceptions.InvalidRequestBodyException;
 import com.melo.desafio_itau.exceptions.NegativeValueException;
 import com.melo.desafio_itau.models.TransacaoDTO;
 import com.melo.desafio_itau.services.TransacaoService;
-
+import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RequestMapping("/transacao")
@@ -36,5 +36,12 @@ public class TransacaoController {
         
         return response;
     }
+
+    @GetMapping
+    public ResponseEntity<Void> removerTudo() {
+        transacaoService.removeTransacoes();
+        return ResponseEntity.ok().build();
+    }
+    
     
 }
